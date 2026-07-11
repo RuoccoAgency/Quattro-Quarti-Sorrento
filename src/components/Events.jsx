@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { fadeIn } from '../lib/motion';
 
 
-export default function Events() {
+export default function Events({ isStarted }) {
   const eventTypes = [
     {
       id: 1,
@@ -61,7 +61,7 @@ export default function Events() {
         <motion.div
           variants={fadeIn('up', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="mb-16"
         >
@@ -88,7 +88,7 @@ export default function Events() {
                 key={item.id}
                 variants={cardVariants}
                 initial="hidden"
-                whileInView="show"
+                whileInView={isStarted ? "show" : "hidden"}
                 viewport={{ once: true, margin: "-50px" }}
                 className="relative aspect-[3/4] border border-line bg-charcoal rounded-sm overflow-hidden group flex flex-col justify-end p-8 cursor-pointer hover:border-gold/50 transition-all duration-500 shadow-xl"
               >

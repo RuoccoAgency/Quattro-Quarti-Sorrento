@@ -17,7 +17,7 @@ const YoutubeIcon = () => (
   </svg>
 );
 
-export default function Showreel() {
+export default function Showreel({ isStarted }) {
   const [activeVideo, setActiveVideo] = useState({
     id: videos.main.id,
     title: videos.main.title,
@@ -67,7 +67,7 @@ export default function Showreel() {
         <motion.div
           variants={fadeIn('right', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="mb-16"
         >
@@ -83,7 +83,7 @@ export default function Showreel() {
         <motion.div
           variants={zoomIn}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true, margin: "-100px" }}
           className="max-w-[1000px] mx-auto"
         >

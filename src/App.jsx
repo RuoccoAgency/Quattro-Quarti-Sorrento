@@ -38,15 +38,15 @@ export default function App() {
 
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Formations />
-        <Showreel />
-        <Events />
-        <Gallery />
-        <Areas />
-        <Testimonials />
-        <Contact />
+        <Hero isStarted={!loading} />
+        <About isStarted={!loading} />
+        <Formations isStarted={!loading} />
+        <Showreel isStarted={!loading} />
+        <Events isStarted={!loading} />
+        <Gallery isStarted={!loading} />
+        <Areas isStarted={!loading} />
+        <Testimonials isStarted={!loading} />
+        <Contact isStarted={!loading} />
       </main>
       <Footer />
     </div>

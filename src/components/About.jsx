@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Music } from 'lucide-react';
 import { fadeIn } from '../lib/motion';
 
-export default function About() {
+export default function About({ isStarted }) {
   return (
     <section id="chi-siamo" className="relative py-20 bg-black border-b border-line/40 overflow-hidden">
 
@@ -15,7 +15,7 @@ export default function About() {
           <motion.div
             variants={fadeIn('right', 0.1, 0.7)}
             initial="hidden"
-            whileInView="show"
+            whileInView={isStarted ? "show" : "hidden"}
             viewport={{ once: true, margin: "-100px" }}
             className="lg:col-span-5 flex flex-col justify-start"
           >
@@ -49,7 +49,7 @@ export default function About() {
           <motion.div
             variants={fadeIn('left', 0.2, 0.7)}
             initial="hidden"
-            whileInView="show"
+            whileInView={isStarted ? "show" : "hidden"}
             viewport={{ once: true, margin: "-100px" }}
             className="lg:col-span-7 flex flex-col justify-start pt-2 lg:pt-12"
           >

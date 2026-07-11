@@ -4,7 +4,7 @@ import { fadeIn } from '../lib/motion';
 import { MapPin } from 'lucide-react';
 
 
-export default function Areas() {
+export default function Areas({ isStarted }) {
   const cities = [
     { 
       name: "Sorrento", 
@@ -34,7 +34,7 @@ export default function Areas() {
         <motion.div
           variants={fadeIn('up', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="mb-16"
         >
@@ -53,7 +53,7 @@ export default function Areas() {
               key={city.name}
               variants={fadeIn('up', 0.15 * idx, 0.6)}
               initial="hidden"
-              whileInView="show"
+              whileInView={isStarted ? "show" : "hidden"}
               viewport={{ once: true, margin: "-50px" }}
               className="group relative bg-charcoal border border-line hover:border-gold/50 rounded-sm p-8 transition-all duration-500 flex flex-col justify-between aspect-[3/4] shadow-lg hover:-translate-y-1 overflow-hidden"
             >

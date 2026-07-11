@@ -5,7 +5,7 @@ import { fadeIn } from '../lib/motion';
 import { galleryItems } from '../data/gallery';
 
 
-export default function Gallery() {
+export default function Gallery({ isStarted }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -55,7 +55,7 @@ export default function Gallery() {
         <motion.div
           variants={fadeIn('up', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="mb-16"
         >
@@ -88,7 +88,7 @@ export default function Gallery() {
                 onClick={() => setSelectedIndex(galleryItems.findIndex(g => g.id === item.id))}
                 variants={cardVariants}
                 initial="hidden"
-                whileInView="show"
+                whileInView={isStarted ? "show" : "hidden"}
                 viewport={{ once: true, margin: "-50px" }}
                 className="break-inside-avoid mb-4 group relative w-full overflow-hidden border border-line hover:border-gold bg-charcoal rounded-sm cursor-pointer transition-all duration-500 shadow-lg hover:shadow-[0_0_35px_5px_rgba(200,162,83,0.65)] hover:-translate-y-1 hover:scale-[1.01] z-20"
               >

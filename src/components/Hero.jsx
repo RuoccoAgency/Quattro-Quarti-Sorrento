@@ -83,7 +83,7 @@ const MusicalNotesBackground = () => (
   </div>
 );
 
-export default function Hero() {
+export default function Hero({ isStarted }) {
   const line1 = "Scegli la migliore";
   const line2 = "musica";
   const line3 = "per il tuo evento.";
@@ -114,7 +114,7 @@ export default function Hero() {
         {/* Top brand markup */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={isStarted ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
           transition={{ duration: 0.8 }}
           className="flex items-center mt-0"
         >
@@ -132,7 +132,7 @@ export default function Hero() {
           <motion.div
             variants={staggerContainer(0.12, 0.1)}
             initial="hidden"
-            animate="show"
+            animate={isStarted ? "show" : "hidden"}
             className="flex flex-col"
           >
             {/* Headline H1 with staggering lines */}
@@ -207,8 +207,8 @@ export default function Hero() {
         {/* Footer Area with Scroll indicator and Waveform */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
+          animate={isStarted ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
           className="flex items-center justify-between border-t border-line/50 pt-8 mt-12 w-full text-muted"
         >
           <div className="flex items-center gap-3">

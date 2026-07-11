@@ -4,7 +4,7 @@ import { fadeIn } from '../lib/motion';
 import { Phone, Mail, MapPin, Instagram, Facebook } from 'lucide-react';
 
 
-export default function Contact() {
+export default function Contact({ isStarted }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -43,7 +43,7 @@ export default function Contact() {
           <motion.div
             variants={fadeIn('right', 0.1, 0.6)}
             initial="hidden"
-            whileInView="show"
+            whileInView={isStarted ? "show" : "hidden"}
             viewport={{ once: true, margin: "-100px" }}
             className="lg:col-span-5 flex flex-col justify-start"
           >
@@ -119,7 +119,7 @@ export default function Contact() {
           <motion.div
             variants={fadeIn('left', 0.2, 0.6)}
             initial="hidden"
-            whileInView="show"
+            whileInView={isStarted ? "show" : "hidden"}
             viewport={{ once: true, margin: "-100px" }}
             className="lg:col-span-7"
           >
@@ -252,7 +252,7 @@ export default function Contact() {
         <motion.div
           variants={fadeIn('up', 0.3, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="w-full aspect-[21/9] min-h-[300px] border border-line rounded-sm overflow-hidden relative shadow-lg"
         >

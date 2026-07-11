@@ -28,7 +28,7 @@ const GoogleIcon = () => (
 );
 
 
-export default function Testimonials() {
+export default function Testimonials({ isStarted }) {
   // Quadruple the reviews to ensure we have a seamless infinite scroll loop
   const duplicatedReviews = [...reviews, ...reviews, ...reviews, ...reviews];
 
@@ -39,7 +39,7 @@ export default function Testimonials() {
         <motion.div
           variants={fadeIn('up', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
@@ -66,7 +66,7 @@ export default function Testimonials() {
       <motion.div
         variants={fadeIn('up', 0.2, 0.6)}
         initial="hidden"
-        whileInView="show"
+        whileInView={isStarted ? "show" : "hidden"}
         viewport={{ once: true, margin: "-50px" }}
         className="relative w-full overflow-hidden py-4 mask-gradient"
       >

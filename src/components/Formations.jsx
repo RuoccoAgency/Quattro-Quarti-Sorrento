@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { fadeIn } from '../lib/motion';
 import { formations } from '../data/formations';
 
-export default function Formations() {
+export default function Formations({ isStarted }) {
   return (
     <section id="formazioni" className="relative py-20 bg-black border-b border-line/40">
 
@@ -13,7 +13,7 @@ export default function Formations() {
         <motion.div
           variants={fadeIn('up', 0.1, 0.6)}
           initial="hidden"
-          whileInView="show"
+          whileInView={isStarted ? "show" : "hidden"}
           viewport={{ once: true, margin: "-100px" }}
           className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
         >
@@ -33,9 +33,8 @@ export default function Formations() {
             <motion.div
               key={item.id}
               variants={fadeIn('left', 0.05 * idx, 0.5)}
-
               initial="hidden"
-              whileInView="show"
+              whileInView={isStarted ? "show" : "hidden"}
               viewport={{ once: true, margin: "-20px" }}
               className="group relative border-b border-line py-8 transition-all duration-300 hover:bg-charcoal/30 px-4 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
             >
