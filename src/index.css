@@ -16,14 +16,24 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   background-color: var(--black);
   color: var(--ivory);
   overflow-x: hidden;
+  max-width: 100%;
   font-family: 'Jost', sans-serif;
 }
+
+#root {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
 
 /* Custom Selection */
 ::selection {

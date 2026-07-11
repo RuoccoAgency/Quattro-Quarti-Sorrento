@@ -29,7 +29,7 @@ export default function App() {
   }, [loading]);
 
   return (
-    <div className="relative min-h-screen bg-black text-ivory antialiased selection:bg-gold selection:text-black">
+    <div className="relative min-h-screen bg-black text-ivory antialiased selection:bg-gold selection:text-black overflow-x-hidden w-full">
       
       {/* Premium Loader Overlay */}
       <AnimatePresence>
