@@ -122,9 +122,18 @@ export default function Navbar() {
             initial={{ opacity: 0, y: '-10%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-10%' }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed inset-0 bg-black z-40 flex flex-col justify-center px-8 relative overflow-hidden"
+            transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 bg-black z-[100] flex flex-col justify-center px-8 md:px-16 overflow-hidden"
           >
+            {/* Close Button inside Full-Screen Overlay */}
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-6 right-6 text-muted hover:text-gold transition-colors duration-300 p-2 bg-charcoal/80 rounded border border-line"
+              aria-label="Chiudi Menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
 
 
             {/* Mobile Nav Links */}
